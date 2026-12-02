@@ -4,3 +4,4 @@ FrEIA==0.2
 matplotlib==3.10.8
 disba==0.7.0
 tqdm==4.67.1
+scipy==1.17.1

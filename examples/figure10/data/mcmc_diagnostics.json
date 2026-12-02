@@ -1,0 +1,51 @@
+{
+  "chain_count": 4,
+  "warmup_per_chain": 6000,
+  "retained_unthinned": 96000,
+  "scoring_draws": 16384,
+  "cases": [
+    {
+      "model": 1,
+      "arviz": "0.22.0",
+      "quantities": {
+        "layer1": {
+          "rhat": 1.0004936573898728,
+          "bulk_ess": 8689.078212013757,
+          "tail_ess": 11003.742907030877,
+          "mean_mcse": 0.0019789231049801874,
+          "sd": 0.18268258347869012,
+          "mcse_mean_over_sd": 0.01083257674211197,
+          "passed": true
+        },
+        "layer2": {
+          "rhat": 1.000850270001423,
+          "bulk_ess": 8720.32731797974,
+          "tail_ess": 13299.562096890631,
+          "mean_mcse": 0.00038516694457780523,
+          "sd": 0.03597854553740367,
+          "mcse_mean_over_sd": 0.010705461791872093,
+          "passed": true
+        },
+        "layer3": {
+          "rhat": 1.00032559368493,
+          "bulk_ess": 8871.051041977069,
+          "tail_ess": 12469.478793935808,
+          "mean_mcse": 0.0026063284452368628,
+          "sd": 0.24513856522208777,
+          "mcse_mean_over_sd": 0.010632062086500391,
+          "passed": true
+        },
+        "log_posterior": {
+          "rhat": 1.0005959467403347,
+          "bulk_ess": 7996.029438215705,
+          "tail_ess": 9725.310464507464,
+          "mean_mcse": 0.013974542869726351,
+          "sd": 1.2460834547335264,
+          "mcse_mean_over_sd": 0.011214772828128747,
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ]
+}

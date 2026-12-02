@@ -1,96 +1,38 @@
-# Geophysics-informed invertible operator networks
+# GI-ION paper companion
 
-## Project description
+This package accompanies *Geophysics-informed invertible operator networks for solving Bayesian geophysical inversion problems*. It includes two pretrained CPU inference demos, the scripts and inputs to redraw Figure 10, and the original 2D notebooks and source.
 
-This repository contains the code accompanying the manuscript
-**Geophysics-informed invertible operator networks for solving Bayesian
-geophysical inversion problems** (*Computers & Geosciences*, manuscript
-CAGEO-D-26-00979).
+## Install
 
-The editor-facing runnable example is a lightweight verification workflow for
-the 1D surface-wave dispersion inversion case. It checks that the public data,
-source code, and checkpoint can be loaded and produce the saved reference
-posterior summary.
-
-## Repository contents
-
-- `GI_ION_master/GI-INO/1D_inverse/1D_IND/`: retained 1D GI-ION notebook,
-  source modules, data, and checkpoint.
-- `scripts/verify_1d.py`: one-command 1D verification script.
-- `reference/1d/`: reference metrics and posterior summary generated from the
-  currently published 1D checkpoint.
-
-## Installation
-
-Python 3.11 is required for the tested environment. Python 3.13 is not
-supported by the pinned PyTorch version used in this verification workflow.
-Install the required packages:
+Use Python 3.11 in a virtual environment. Install CPU PyTorch first, then the pinned Python dependencies.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
 ```
 
-## Data
-
-The 1D verification uses:
-
-- `GI_ION_master/GI-INO/1D_inverse/1D_IND/data/model1D.npy`
-- `GI_ION_master/GI-INO/1D_inverse/1D_IND/data/phase.npy`
-- `GI_ION_master/GI-INO/1D_inverse/1D_IND/models/GI-INO_model.pt`
-
-The associated dataset DOI is <https://doi.org/10.5281/zenodo.21122156>.
-
-## Quick verification
-
-From the repository root, run:
+## Run
 
 ```bash
-pip install -r requirements.txt
-python scripts/verify_1d.py
+python run.py
 ```
 
-The script selects the first sample in the held-out 1D test split, loads
-`GI-INO_model.pt`, generates 512 posterior samples with a fixed random seed,
-and compares the posterior mean, posterior standard deviation, and
-parameter-space MSE against `reference/1d/reference_metrics.json` and
-`reference/1d/reference_summary.npz`.
+| Command | Example | Outputs |
+| --- | --- | --- |
+| `python run.py surface-wave` | Run the published v1.0.0 surface-wave checkpoint on one fixed observation and generate 512 posterior samples. | `outputs/surface_wave/` contains a posterior plot, a numerical summary, and the verification metrics. |
+| `python run.py mt1d` | Load one trained GI-ION checkpoint and generate 16,384 posterior samples for the three-layer MT example in Figure 10. | `outputs/mt1d/` contains the samples, summary metrics, and a plot of resistivity and frequency responses. |
+| `python run.py figure10` | Regenerate the paper's Fig. 10 for the three-layer magnetotelluric example from the archived inversion results and numerical references. | `outputs/figure10/` contains the figure as PDF and PNG. |
 
-## Expected output
+`python run.py` runs all three commands. To keep a second run, choose a new output root with `--output-dir`.
 
-The command writes:
+For surface-wave inversion, `Verification: PASS` means the posterior mean, standard deviation, and MSE match the published single-case reference to an absolute tolerance of `1e-7`. The 1D MT demo uses the trained Maxwell-loss checkpoint for seed 71311, the frozen noisy observation and the saved observation projection. It draws directly from the conditional sampler with equal weights. Figure 10 combines the archived GI-ION and Standard INN draws with the quadrature and MCMC references. Its replay checks their alignment before plotting.
 
-- `outputs/verify_1d/metrics.json`
-- `outputs/verify_1d/posterior_summary.npz`
-- `outputs/verify_1d/result.png`
+## Original 2D examples
 
-`Verification: PASS` means that the MSE absolute difference, posterior-mean
-maximum absolute difference, and posterior-standard-deviation maximum absolute
-difference are each less than or equal to the implemented tolerance of `1e-7`.
-On the tested CPU environment, the verification completed in approximately
-3.41 seconds, excluding package installation. This is a technical corroboration
-case, not a full reproduction of every manuscript figure and table.
+The [Gaussian random-field](GI_ION_master/GI-INO/2D_inverse/Gaussian_Fields) and [seismic-slice](GI_ION_master/GI-INO/2D_inverse/Slide) notebooks retain their layout and source files from the v1.0.0 release. They use the original notebook workflow and require the data, checkpoints and dependencies referenced by those notebooks. The one-command examples above are self-contained once their dependencies are installed.
 
-## Full experiment note
+## Sources
 
-The research notebooks for the 1D and 2D experiments remain in the repository.
-This verification workflow intentionally covers only the fully public 1D case
-and does not retrain the model.
+The surface-wave model and fixture come from the [v1.0.0 reproducibility release](https://github.com/ProfGuan/Geophysics-informed-invertible-operator-networks/releases/tag/v1.0.0-reproducibility) and its [verification archive](https://doi.org/10.5281/zenodo.21122156). The MT assets are for the single synthetic model displayed in Figure 10.
 
-## Third-party seismic-slice data note
-
-The seismic-slice experiment is associated with third-party material from
-`shenghanlin/SeismicFoundationModel`. The original third-party material is not
-included in this verification package, and this README does not assert its
-redistribution terms.
-
-## License
-
-The source code is released under the MIT License. See `LICENSE`.
-
-## Citation
-
-Please cite the manuscript and the Zenodo Version 2 dataset when using this repository.
-
-## Contact
-
-For questions about the code or data, contact the manuscript authors.
+The software is distributed under the [MIT License](LICENSE).
